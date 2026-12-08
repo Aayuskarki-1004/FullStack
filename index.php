@@ -1,3 +1,44 @@
+<?php
+require_once 'functions.php';
+require_once 'functions.php';
+
+$featuredCourses = [
+    [
+        "title" => "Web Basics",
+        "description" => "HTML and CSS from scratch.",
+        "image" => "https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "alt" => "Student coding on a laptop",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+    [
+        "title" => "Research Skills",
+        "description" => "Find and reference sources.",
+        "image" => "https://images.pexels.com/photos/6549913/pexels-photo-6549913.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "alt" => "Students researching with books and laptops",
+        "category" => [
+            "Level" => "Intermediate",
+            "Length" => "5 weeks"
+        ]
+    ],
+    [
+        "title" => "Algebra Revision",
+        "description" => "Key formulas and practice.",
+        "image" => "https://images.pexels.com/photos/7777666/pexels-photo-7777666.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "alt" => "Two students studying at a table",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "8 weeks"
+        ]
+    ]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,6 +174,7 @@
   .course div { padding: .7rem; }
   .course h3 { font-size: 1rem; margin: 0 0 .3rem; }
   .course p { font-size: .85rem; color: var(--muted); margin: 0; }
+  .course small { display: block; margin-top: .4rem; color: var(--muted); }
 
   /* ---------- Figure / video ---------- */
   figure { margin: 0; }
@@ -248,28 +290,43 @@
     <section class="card" id="courses">
       <h2>Featured Courses</h2>
       <div class="courses">
-        <article class="course">
-          <img src="https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Student coding on a laptop">
-          <div>
-            <h3>Web Basics</h3>
-            <p>HTML and CSS from scratch.</p>
-          </div>
-        </article>
-        <article class="course">
-          <img src="https://images.pexels.com/photos/6549913/pexels-photo-6549913.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Students researching with books and laptops">
-          <div>
-            <h3>Research Skills</h3>
-            <p>Find and reference sources.</p>
-          </div>
-        </article>
-        <article class="course">
-          <img src="https://images.pexels.com/photos/7777666/pexels-photo-7777666.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Two students studying at a table">
-          <div>
-            <h3>Algebra Revision</h3>
-            <p>Key formulas and practice.</p>
-          </div>
-        </article>
+        <?php foreach ($featuredCourses as $course): ?>
+          <article class="course">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <div>
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <small><?= $course["category"]["Level"] ?> · <?= formatDuration((int) $course["category"]["Length"]) ?></small>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Beginner Courses</h2>
+      <div class="courses">
+        <?php foreach ($beginnerCourses as $course): ?>
+          <article class="course">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <div>
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <small><?= $course["category"]["Level"] ?> · <?= formatDuration((int) $course["category"]["Length"]) ?></small>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Course at a glance</h2>
+      <ul>
+        <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+        <?php endforeach; ?>
+      </ul>
+      <p><strong>Total study time: <?= $totalWeeks ?> weeks</strong></p>
     </section>
 
     <section class="card" id="video">
